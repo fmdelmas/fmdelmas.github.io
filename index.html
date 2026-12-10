@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Frank Delmas · Forward Deployed Engineering</title>
-<meta name="description" content="Frank Delmas: 28 years delivering trading systems to banks and exchanges, now building K–3 literacy products with Claude built in and evaluations to prove they work.">
+<meta name="description" content="Frank Delmas: building Claude-powered, standards-aligned K–3 literacy products, with evaluations to prove they work.">
 <meta property="og:title" content="Frank Delmas · Forward Deployed Engineering">
 <meta property="og:description" content="Trading systems for banks and exchanges; now Claude-powered K–3 literacy products in production on lcsnj.org.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; a ticker-style metrics strip under the header, then product flow → flagship → writing feedback → word lists → training */
+/* Layout: one reading column; product flow → flagship → writing feedback → word lists → training */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#566273; --line:#dde2e9;
   --accent:#2b56b5; --accent-soft:#e7eefb;
@@ -59,14 +59,6 @@ header{display:flex;flex-direction:column;gap:16px}
 nav{display:flex;flex-wrap:wrap;gap:8px}
 nav a{font-size:.85rem;text-decoration:none;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);background:var(--surface)}
 nav a:hover{border-color:var(--accent);color:var(--accent)}
-
-/* metrics strip */
-.ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
-.tick{padding:16px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tick + .tick{border-left:1px solid var(--line)}
-.tick .num{font-family:var(--font-mono);font-size:1.45rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tick .lbl{font-size:.8rem;color:var(--muted);line-height:1.35}
-@media (max-width:640px){.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}.tick:nth-child(3){border-left:0}.tick:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* product flow */
 .flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
@@ -168,11 +160,12 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 <header>
   <div class="eyebrow">Portfolio · Forward Deployed Engineering</div>
   <h1>Frank Delmas</h1>
-  <p class="headline">28 years delivering trading systems to major banks and exchanges. Now leading engineering at Literacy Consulting Services, building Claude-powered K–3 literacy products on lcsnj.org.</p>
+  <p class="headline">Leading engineering at Literacy Consulting Services, building Claude-powered K–3 literacy products on lcsnj.org.</p>
   <div class="why">
-    <div class="eyebrow">Why I build this</div>
+    <div class="eyebrow">Why I work with education</div>
     <p>Most classrooms still teach reading from printed programs, and how faithfully those programs are delivered varies from teacher to teacher and school to school. A worksheet can't tell whether a child is ready for the next lesson, or adjust when they aren't.</p>
     <p>I believe the future is digital, interactive products grounded in Structured Literacy research and aligned to state standards. They deliver the program the same way every time and adapt to each child's needs. That's what I build: tools that keep the research intact and leave the teacher in charge of every decision.</p>
+    <p>Reading is the foundation for nearly everything else a person learns. Better tools for teaching it help more children become confident readers, and that benefit carries through their lives and into their communities. Building better educational products is one of the most direct ways I know to make technology good for people.</p>
   </div>
   <div class="contact">
     <div><b>Based</b>Englishtown, NJ · NYC hybrid</div>
@@ -187,13 +180,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     <a href="#training">Training</a>
   </nav>
 </header>
-
-<div class="ticker" role="list" aria-label="Highlights">
-  <div class="tick" role="listitem"><span class="num">28 yrs</span><span class="lbl">trading systems for banks, brokers and exchanges</span></div>
-  <div class="tick" role="listitem"><span class="num">500→3,500</span><span class="lbl">orders per second, portfolio trading at Fidessa</span></div>
-  <div class="tick" role="listitem"><span class="num">35+</span><span class="lbl">worksheets turned into web activities with Claude Code</span></div>
-  <div class="tick" role="listitem"><span class="num">5</span><span class="lbl">AI-powered literacy tools live on lcsnj.org</span></div>
-</div>
 
 <section aria-labelledby="flow-h">
   <div class="section-head">
