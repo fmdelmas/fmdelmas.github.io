@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Frank Delmas · Forward Deployed Engineering</title>
-<meta name="description" content="Frank Delmas: 28 years delivering trading systems to banks and exchanges, now building K–3 literacy products with Claude built in and evaluations to prove they work.">
-<meta property="og:title" content="Frank Delmas · Forward Deployed Engineering">
-<meta property="og:description" content="Trading systems for banks and exchanges; now Claude-powered K–3 literacy products in production on lcsnj.org.">
+<title>Frank Delmas · Building with Claude for education</title>
+<meta name="description" content="Frank Delmas: building Claude-powered, standards-aligned K–3 literacy products, with evaluations to prove they work.">
+<meta property="og:title" content="Frank Delmas · Building with Claude for education">
+<meta property="og:description" content="Claude-powered K–3 literacy products in production on lcsnj.org.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; a ticker-style metrics strip under the header, then flagship → next build → supporting → shipped list → training */
+/* Layout: one reading column; product flow → writing feedback */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#566273; --line:#dde2e9;
   --accent:#2b56b5; --accent-soft:#e7eefb;
@@ -53,26 +53,20 @@ section{display:flex;flex-direction:column;gap:20px}
 /* header */
 header{display:flex;flex-direction:column;gap:16px}
 .headline{font-size:1.15rem;font-weight:500;color:var(--muted);max-width:60ch}
-.contact{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--font-mono);font-size:.85rem}
-.contact span{user-select:all}
-.contact b{font-weight:500;color:var(--muted);margin-right:6px;user-select:none}
+.contact{display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+.contact .loc{color:var(--muted)}
+.contact-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.contact-links li+li::before{content:"·";color:var(--muted);padding:0 10px}
 nav{display:flex;flex-wrap:wrap;gap:8px}
 nav a{font-size:.85rem;text-decoration:none;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);background:var(--surface)}
 nav a:hover{border-color:var(--accent);color:var(--accent)}
 
-/* metrics strip */
-.ticker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
-.tick{padding:16px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tick + .tick{border-left:1px solid var(--line)}
-.tick .num{font-family:var(--font-mono);font-size:1.45rem;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tick .lbl{font-size:.8rem;color:var(--muted);line-height:1.35}
-@media (max-width:640px){.ticker{grid-template-columns:repeat(2,minmax(0,1fr))}.tick:nth-child(3){border-left:0}.tick:nth-child(n+3){border-top:1px solid var(--line)}}
-
 /* product flow */
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
-.flow a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.flow a:hover,.wide:hover{border-color:var(--accent)}
-.flow .flow-step{display:flex;flex-direction:column;gap:6px;background:transparent;border:1px dashed var(--line);border-radius:12px;padding:16px;min-width:0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px}
+.flow a{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--fg);border-radius:8px;padding:6px 6px;min-width:0}
+.flow a:hover{background:var(--accent-soft)}
+.wide:hover{border-color:var(--accent)}
+.flow .flow-step{display:flex;flex-direction:column;gap:4px;padding:6px;min-width:0}
 .wide{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
 .flow-step strong,.wide strong{font-family:var(--font-display);font-size:1.05rem}
 .flow-step .verb,.wide .verb{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
@@ -80,9 +74,33 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .flow .verb{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .flow strong{font-family:var(--font-display);font-size:1.05rem}
 .flow span.d{font-size:.86rem;color:var(--muted);line-height:1.45}
-.flow .arrow{align-self:center;color:var(--muted);font-size:1.3rem}
-@media (max-width:700px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;transform:rotate(90deg)}}
+.flow .arrow{align-self:center;color:var(--muted);font-size:1rem;padding:0}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;transform:rotate(90deg)}}
 
+.shot{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:8px;border-radius:8px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:6px}
+.shot span{font-size:.75rem;color:var(--muted)}
+.shot:hover img{border-color:var(--accent)}
+.shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+.lightbox::backdrop{background:rgba(10,14,20,.82)}
+.lightbox img{display:block;max-width:100%;max-height:88vh;height:auto;border-radius:8px}
+.lightbox button{position:absolute;top:8px;right:8px;font:600 .9rem var(--font-body);padding:6px 12px;border-radius:999px;border:0;background:#fff;color:#17202b;cursor:pointer}
+.included{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.inc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.inc-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--bg);color:var(--fg);margin-bottom:6px}
+.inc-step{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--live);font-weight:600}
+.inc h3{font-size:1.05rem}
+.inc p{font-size:.92rem;color:var(--muted)}
+.inc-note{display:flex;gap:12px;align-items:flex-start;background:var(--live-soft);border-radius:12px;padding:14px 18px;font-size:.95rem;max-width:none}
+.inc-note svg{flex:none;color:var(--live);margin-top:2px}
+.flag-h{font-size:1.15rem}
+@media (max-width:900px){.included{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.included{grid-template-columns:1fr}}
+.inc-feats{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--muted)}
+.inc-feats li{border-top:1px solid var(--line);padding-top:8px}
+.inc-feats b{color:var(--fg)}
+.tag{display:block;width:fit-content;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--live);background:var(--live-soft);border-radius:999px;padding:1px 8px;margin:2px 0 4px}
 /* status pills */
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;width:fit-content;max-width:100%}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -120,6 +138,8 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .btn{font-size:.85rem;padding:7px 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--fg);background:var(--surface)}
 .btn[aria-disabled="true"]{color:var(--muted);border-style:dashed;cursor:default}
 a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.why{display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--accent);padding:2px 0 2px 16px}
+.why ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:1rem;max-width:65ch}
 .onrequest{font-size:.92rem;background:var(--accent-soft);border-radius:8px;padding:10px 14px;max-width:none}
 
 /* next build */
@@ -150,27 +170,6 @@ a.btn:hover{border-color:var(--accent);color:var(--accent)}
 .stages li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
 .stages b{font-family:var(--font-mono);font-size:.74rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
 
-/* supporting */
-.support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:640px){.support{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card .metric{font-family:var(--font-mono);font-size:1.3rem;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
-.card p{font-size:.93rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tags span{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
-
-/* shipped list */
-.shipped{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.shipped li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem}
-.shipped .where{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);padding-top:2px}
-@media (max-width:520px){.shipped li{grid-template-columns:1fr;gap:2px}}
-
-/* training */
-.courses{width:100%;border-collapse:collapse;font-size:.92rem}
-.table-wrap{overflow-x:auto}
-.courses th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
-.courses td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.courses td:nth-child(2){font-family:var(--font-mono);font-size:.8rem;white-space:nowrap;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:no-preference){nav a,.btn{transition:border-color .15s,color .15s}}
 </style>
@@ -179,110 +178,67 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">Portfolio · Forward Deployed Engineering</div>
+  <div class="eyebrow">Portfolio · Building with Claude for education</div>
   <h1>Frank Delmas</h1>
-  <p class="headline">28 years delivering trading systems to major banks and exchanges. Now the lead developer bringing Literacy Consulting Services' K–3 literacy products to life on lcsnj.org and its webstore, with Claude built in and evaluations to prove it works.</p>
   <div class="contact">
-    <div><b>Based</b>Englishtown, NJ · NYC hybrid</div>
-    <div><b>Email</b><a href="mailto:frankdelmas1@gmail.com">frankdelmas1@gmail.com</a></div>
-    <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/frank-delmas-197b23128">linkedin.com/in/frank-delmas-197b23128</a></div>
+    <p class="loc">Englishtown, NJ · NYC hybrid</p>
+    <ul class="contact-links">
+      <li><a href="mailto:frankdelmas1@gmail.com">frankdelmas1@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/frank-delmas-197b23128">LinkedIn Profile</a></li>
+      <li><a href="https://fmdelmas.github.io/Frank-Delmas-Resume.pdf">Resume (PDF)</a></li>
+    </ul>
+  </div>
+  <div class="why">
+    <div class="eyebrow">Why I work with education</div>
+    <ul>
+      <li>Most K–3 classrooms still teach reading and writing using non-Structured Literacy, non-standards-based, paper printed programs. The fidelity and effectiveness of those programs vary from program to program, teacher to teacher and school to school.</li>
+      <li>I believe the future is digital, fully interactive products grounded in Structured Literacy research and aligned to state standards. They deliver consistent curriculum and adapt to each student's needs. That's what I build: tools that are backed by scientific evidence, keep their structure in line with up-to-date standards and uphold the overall effectiveness and fidelity of a lesson.</li>
+      <li>Reading and writing are the foundations for literacy. Better tools for teaching them help more children become confident readers and writers, and that benefit carries through their lives and into their communities. Building better educational products is one of the most direct ways I know to make technology good for people.</li>
+    </ul>
   </div>
   <p class="onrequest">Video demos are on this page. Code walkthroughs and live demos are available on request: <a href="mailto:frankdelmas1@gmail.com?subject=Code%20walkthrough%20or%20live%20demo">email Frank</a>.</p>
   <nav aria-label="Sections">
-    <a href="#next">Flagship</a>
-    <a href="#flagship">Writing feedback</a>
-    <a href="#wordlists">Word lists</a>
-    <a href="#supporting">Supporting work</a>
-    <a href="#shipped">More shipped work</a>
-    <a href="#training">Training</a>
+    <a href="#reading">Reading Intervention</a>
+    <a href="#flagship">Writing Curriculum</a>
   </nav>
 </header>
 
-<div class="ticker" role="list" aria-label="Highlights">
-  <div class="tick" role="listitem"><span class="num">28 yrs</span><span class="lbl">trading systems for banks, brokers and exchanges</span></div>
-  <div class="tick" role="listitem"><span class="num">500→3,500</span><span class="lbl">orders per second, portfolio trading at Fidessa</span></div>
-  <div class="tick" role="listitem"><span class="num">35+</span><span class="lbl">worksheets turned into web activities with Claude Code</span></div>
-  <div class="tick" role="listitem"><span class="num">5</span><span class="lbl">AI-powered literacy tools live on lcsnj.org</span></div>
-</div>
-
-<section aria-labelledby="flow-h">
-  <div class="section-head">
-    <div class="eyebrow">One product family</div>
-    <h2 id="flow-h">Diagnose, plan, practice</h2>
-    <p class="muted">Frank builds the interactive versions of LCS's literacy products and runs their Stripe payments: the online store, Decodable Assessment subscriptions and Sentence Composition products. For struggling readers, each step feeds the next; for the whole class, a grade-wide writing program.</p>
-  </div>
-  <div class="eyebrow">For a struggling reader</div>
+<section id="reading" aria-label="Reading intervention">
+  <div class="eyebrow">Reading intervention for struggling readers</div>
+  <p class="muted">This toolkit is for tutors, reading specialists, interventionists and trained teachers working with a student who has received a Phonics Diagnostic Reading Assessment from a Certified Reading Specialist that identifies specific reading deficiencies.</p>
   <div class="flow">
-    <a href="#next"><span class="verb">Diagnose</span><strong>Decodable assessment</strong><span class="d">Pinpoints the exact skills and word types a child struggles with</span></a>
-    <span class="arrow" aria-hidden="true">→</span>
-    <div class="flow-step"><span class="verb">Plan</span><strong>Intervention plan</strong><span class="d">The teacher targets only the items the assessment flagged</span></div>
-    <span class="arrow" aria-hidden="true">→</span>
-    <a href="#wordlists"><span class="verb">Practice</span><strong>Word List Builder</strong><span class="d">Practice cards for exactly those word types</span></a>
-  </div>
-  <div class="eyebrow">For every student in a grade</div>
-  <a class="wide" href="#flagship"><span class="verb">Write</span><strong>Sentence Composition</strong><span class="d">A K–3 writing program for the whole class, with interactive worksheets and Claude feedback, live on lcsnj.org</span></a>
-</section>
-
-<section id="next">
-  <div class="section-head">
-    <div class="eyebrow">Flagship project</div>
-    <h2>AI reading-fluency assessment</h2>
-  </div>
-  <div class="next">
-    <span class="pill building">First release live · evaluating through Jan 3, 2027</span>
-    <p>LCS already sells printable Decodable Assessments, diagnostic tools that pinpoint where a struggling reader needs help, which teachers score by hand. Frank is building the interactive version to make that scoring more accurate and far easier. Children read a short decodable story aloud. The system marks every miscue the way a trained reading specialist would (mispronounced, skipped and added words, slow words, self-corrections), scores it against a rubric, and points to the interventions each child needs. Today this scoring takes a teacher trained in every rule.</p>
-    <ol class="steps">
-      <li><strong>Hear</strong>Microsoft Azure Speech streams each word live, with its timing and a pronunciation score.</li>
-      <li><strong>Measure</strong>Code times each word and finds pauses. Timing is never left to a model's judgment.</li>
-      <li><strong>Score</strong>Code lines the reading up with the story, labels each miscue (misread, skipped, added, self-corrected, repeated or told) and applies the LCS rubric. Claude writes the story; it never scores.</li>
-      <li><strong>Review</strong>Unclear words are outlined. The teacher confirms or changes every mark before saving, and each change is recorded.</li>
-    </ol>
-    <p class="muted" style="font-size:.92rem">First release (Kindergarten, live on lcsnj.org): Claude writes a short decodable story from the teacher's word list, and code checks every word before it's used. The child reads the whole story aloud while it is marked live. Next: more grade levels. Students are identified only by initials or an ID, and children are recorded only with written parental consent.</p>
-    <div class="eval">
-      <div>
-        <div class="eyebrow">Agreement with expert hand scoring</div>
-        <div class="gauge">Pending <small>· bar set at 90%</small></div>
-      </div>
-      <div class="links">
-        <span class="btn">First release live on lcsnj.org</span>
-        <span class="btn" aria-disabled="true">Evaluation results · Dec 20</span>
-        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
-        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Reading%20assessment%20live%20demo">Live demo · on request</a>
-      </div>
+    <div class="flow-step"><span class="verb">Plan</span><strong>Word List Builder</strong><span class="d">Create and save word lists for the earliest skill in the scope and sequence, using the word types identified in the Phonics Assessment.</span>
+      <button type="button" class="shot" data-full="images/word-list-builder.webp" data-alt="Word List Builder showing 76 one-syllable closed CVC words, each underlined by syllable type, with filters for syllable types, division patterns and consonant-vowel patterns" aria-label="View a larger screenshot of the Word List Builder"><img src="images/word-list-builder.webp" alt="Screenshot of the Word List Builder" loading="lazy" width="1797" height="1386"><span>Click to enlarge</span></button>
     </div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="flow-step"><span class="verb">Practice</span><strong>Lesson Builder</strong><span class="d">A Claude-powered app that generates sentences specific to the student's plan. It also generates practice cards.</span>
+      <button type="button" class="shot" data-full="images/lesson-builder.webp" data-alt="Lesson Builder showing a Claude-generated lesson, Sam and the Dog, with five decodable sentences and a short story built from the target words dog, hat, log, jog, hot, cup and bag, above a flashcard for the word bag" aria-label="View a larger screenshot of the Lesson Builder"><img src="images/lesson-builder.webp" alt="Screenshot of the Lesson Builder" loading="lazy" width="1410" height="1489"><span>Click to enlarge</span></button>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="flow-step"><span class="verb">Assess</span><strong>Story Builder</strong><span class="d">A Claude-enabled story builder specific to the student's plan and grading rubric. The student reads aloud, and every miscue is marked and scored automatically in real time. Teachers can also mark the assessment manually. Results are saved to track progress.</span>
+      <button type="button" class="shot" data-full="images/story-builder.webp" data-alt="Story Builder grading screen for the story Pigs in Mud: words the child misread, paused on or added are marked in the text, a panel for marking the word mud, and Level 1 to 4 scores for word, decodable-word and sight-word accuracy" aria-label="View a larger screenshot of the Story Builder grading screen"><img src="images/story-builder.webp" alt="Screenshot of the Story Builder grading screen" loading="lazy" width="1593" height="1845"><span>Click to enlarge</span></button>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+    <div class="flow-step"><span class="verb">Monitor</span><strong>Assessment Progress Monitoring</strong><span class="d">Re-assess students periodically throughout the year with newly generated decodable stories at the same level. Generate per-student reports that analyze progress. All data is kept private, is not shared externally, and is not personally identifiable.</span></div>
   </div>
 </section>
 
 <section id="flagship">
   <div class="section-head">
-    <div class="eyebrow">In production · lcsnj.org</div>
-    <h2>Claude feedback in the Sentence Composition worksheets</h2>
+    <div class="eyebrow">Creating Colorful Sentences</div>
+    <h2>Teach it, practice it, check it</h2>
+    <p class="muted">A fully interactive K–3 writing program based upon the NJSLS-ELA and other state-specific learning standards. It teaches children to build sentences one skill at a time, and every lesson comes with everything a teacher needs, from the first slide to the exit card.</p>
   </div>
+  <div class="included">
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg></span><span class="inc-step">Teach</span><h3>Lesson slides</h3><p>Ready-to-present Google Slides for every skill, with the colorful symbols, characters, stories and movement routines students remember.</p></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg></span><span class="inc-step">Practice</span><h3>Interactive worksheets</h3><p>Students trace, tap, color and hear the directions read aloud on a whiteboard, Chromebook or iPad, with Level 1 and Challenge versions for every skill.</p><ul class="inc-feats"><li><b>Sentence checker</b><span class="tag">Live · K and Grade 1</span> A child writes a sentence about a picture. Claude checks it against the lesson's sentence skills and the picture, and shows the first thing to fix, in about 2 seconds.</li><li><b>Expander judge</b><span class="tag">Live · Kindergarten</span> A child writes one word to finish a sentence. Claude decides whether it truly tells how, when or why, and whether it fits the picture, accepting sound-it-out spelling.</li></ul></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="inc-step">Practice</span><h3>Printable worksheets</h3><p>Print-ready PDFs that match each lesson, with primary handwriting lines, simple pictures, and Challenge versions for students who are ready for more.</p><p><b>Exit cards:</b> a quick printable check at the end of each lesson, so teachers see at a glance who has the skill and who needs more practice.</p></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span><span class="inc-step">Check</span><h3>Apply Your Knowledge</h3><p>Children write their own caption about a picture, and Claude checks it against every lesson learned so far.</p><ul class="inc-feats"><li><span class="tag">Live · Kindergarten</span> All 7 Kindergarten levels are live, each opening from its place on the pacing guide.</li></ul></div>
+  </div>
+  <p class="inc-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>All in one place.</b> Each grade's Lesson Library lists every lesson in pacing-guide order, with the slides, worksheets and exit card side by side, plus the NJSLS-ELA standards each lesson covers.</span></p>
   <article class="flagship">
     <div class="flag-top">
-      <span class="pill live">Three features live</span>
-      <p>LCS's newest product: a K–3 writing program for every student in a grade, with interactive worksheets on lcsnj.org. Children write with a finger, pen or mouse; Claude reads their handwriting and checks it against the lesson, and the child gets one short, encouraging next step. Every model decision is tested against teacher-labeled samples before a child sees it.</p>
-    </div>
-
-    <div class="parts">
-      <div class="part">
-        <span class="pill live">Live · K and Grade 1</span>
-        <h3>Sentence checker</h3>
-        <span class="when">Handwriting · about 2 s a check</span>
-        <p>A child writes a sentence about a picture. Claude checks it against the lesson's sentence skills and the picture, and the page shows the first thing to fix, in about 2 seconds.</p>
-      </div>
-      <div class="part">
-        <span class="pill live">Live · Kindergarten</span>
-        <h3>Expander judge</h3>
-        <span class="when">Handwriting · how, when, why</span>
-        <p>A child writes one word to finish a sentence. Claude decides whether it truly tells how, when or why, and whether it fits the picture, accepting sound-it-out spelling.</p>
-      </div>
-      <div class="part">
-        <span class="pill live">Live · Kindergarten</span>
-        <h3>Apply Your Knowledge</h3>
-        <span class="when">Free writing · 7 levels</span>
-        <p>Children write their own caption about a picture, and Claude checks it against every lesson learned so far. All 7 Kindergarten levels are live, each opening from its place on the pacing guide.</p>
-      </div>
+      <h3 class="flag-h">How the Claude checks work</h3>
     </div>
 
     <figure class="diagram" style="margin:0">
@@ -330,123 +286,25 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
   </article>
 </section>
 
-<section id="wordlists">
-  <div class="section-head">
-    <div class="eyebrow">Teacher tool · Designed and built by Frank</div>
-    <h2>Word List Builder</h2>
-  </div>
-  <article class="wl">
-    <div class="wl-text">
-      <span class="pill live">Live on lcsnj.org</span>
-      <p>Frank designed and built this tool for Literacy Consulting Services. Once an assessment shows the word types a child struggles with, the teacher builds practice cards for exactly those word types in seconds, instead of hunting through books for the child's intervention. Real and nonsense words are both supported, and every nonsense word is labeled.</p>
-      <ul>
-        <li>Filters by syllable count, syllable type, letter pattern (CVC, CCVC and more), vowels, beginning and ending blends, digraphs, trigraphs and welded sounds</li>
-        <li>Shows each word split into syllables, color-coded by syllable type</li>
-        <li>Practice cards for one-on-one intervention, a list view, and a copy button that keeps the nonsense labels</li>
-        <li>A starter bank of real and nonsense words, each tagged</li>
-      </ul>
-      <ol class="stages">
-        <li><b>Now</b><span>Testing the starter bank with teachers</span></li>
-        <li><b>Next</b><span>Larger word banks, each reviewed by a specialist before release</span></li>
-      </ol>
-      <div class="links">
-        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
-        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Word%20List%20Builder%20live%20demo">Live demo · on request</a>
-      </div>
-    </div>
-    <div class="wl-demo" aria-label="Example output">
-      <div class="eyebrow">Example output · 2 syllables</div>
-      <div class="words">
-        <div class="word"><span class="syl c-closed">nap</span><span class="dot">·</span><span class="syl c-closed">kin</span></div>
-        <div class="word"><span class="syl c-open">ro</span><span class="dot">·</span><span class="syl c-closed">bot</span></div>
-        <div class="word"><span class="syl c-closed">can</span><span class="dot">·</span><span class="syl c-cle">dle</span></div>
-        <div class="word"><span class="syl c-closed">ex</span><span class="dot">·</span><span class="syl c-vce">plode</span></div>
-      </div>
-      <div class="key">
-        <span class="c-closed"><i></i>Closed</span>
-        <span class="c-open"><i></i>Open</span>
-        <span class="c-cle"><i></i>-cle</span>
-        <span class="c-vce"><i></i>VCe</span>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section id="supporting">
-  <div class="section-head">
-    <div class="eyebrow">Supporting work</div>
-    <h2>Production systems, delivered</h2>
-  </div>
-  <div class="support">
-    <article class="card">
-      <span class="pill live">Shipped · Fidessa</span>
-      <div class="metric">500 → 3,500 orders/sec</div>
-      <h3>Portfolio trading throughput</h3>
-      <p>Benchmarking and performance work that raised throughput sevenfold for institutional clients, including RBC Capital Markets and Scottrade.</p>
-      <div class="tags"><span>performance</span><span>FIX</span><span>client delivery</span></div>
-    </article>
-    <article class="card">
-      <span class="pill live">Shipped · LCS</span>
-      <div class="metric">35+ worksheets</div>
-      <h3>Claude Code agent workflow</h3>
-      <p>Converted paper worksheets into interactive web activities using parallel subagents from a shared brief, separate review agents checking each page against its source, and automated Playwright tests for errors and phone layouts.</p>
-      <div class="tags"><span>Claude Code</span><span>subagents</span><span>Playwright</span></div>
-    </article>
-    <article class="card">
-      <span class="pill live">Live · ION</span>
-      <div class="metric">Multi-region test platform</div>
-      <h3>Trading test automation</h3>
-      <p>Designed the test automation and management system for a distributed, multi-asset trading platform, with a keyword framework, Jenkins pipelines running suites in parallel, and client-facing upgrade reports.</p>
-      <div class="tags"><span>Jenkins</span><span>Robot Framework</span><span>release gating</span></div>
-    </article>
-  </div>
-</section>
-
-<section id="shipped">
-  <div class="section-head">
-    <div class="eyebrow">More shipped work</div>
-    <h2>Range across 28 years</h2>
-  </div>
-  <ul class="shipped">
-    <li><span class="where">LCS · Claude</span><span>Client invoicing dashboard that reads the invoice tracker live and flags unpaid invoices for attention</span></li>
-    <li><span class="where">Fidessa</span><span>FIX exchange emulator for front, middle and back-office testing, saving thousands of dollars a month</span></li>
-    <li><span class="where">Fidessa</span><span>Multi-leg options integration with exchange FIX connections, load balancing and routing rules</span></li>
-    <li><span class="where">Fidessa</span><span>Cross-currency FX trading service and automated indications-of-interest service for buy-side traders</span></li>
-    <li><span class="where">Fidessa</span><span>Centralized position-keeping system for short-sale marking across equities and derivatives desks</span></li>
-    <li><span class="where">ION</span><span>Certification of FIX infrastructure: direct exchange interfaces, DMA, client onboarding and exchange emulation</span></li>
-    <li><span class="where">SunGard</span><span>Anvil trading extension for DMA, algorithmic and dark-pool strategies; Sales MVP 2007 with a 90% close ratio</span></li>
-    <li><span class="where">Axis Global</span><span>Technical support for wireless handheld floor-brokerage systems on the NYSE floor</span></li>
-  </ul>
-</section>
-
-<section id="training">
-  <div class="section-head">
-    <div class="eyebrow">Training</div>
-    <h2>Claude Academy certificates</h2>
-    <p class="muted">Free courses from Anthropic, timed alongside the flagship build.</p>
-  </div>
-  <div class="table-wrap">
-    <table class="courses">
-      <thead><tr><th>Course</th><th>Target</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>Claude Code in Action</td><td>Nov 23</td><td><span class="pill live">Completed</span></td></tr>
-        <tr><td>Building with the Claude API</td><td>Dec 2026</td><td><span class="pill live">Completed</span></td></tr>
-        <tr><td>Introduction to Model Context Protocol</td><td>Dec 13</td><td><span class="pill planned">Planned</span></td></tr>
-        <tr><td>Model Context Protocol: Advanced Topics</td><td>Dec 20</td><td><span class="pill planned">Planned</span></td></tr>
-        <tr><td>Introduction to Agent Skills · Introduction to Subagents</td><td>Jan 3</td><td><span class="pill planned">Planned</span></td></tr>
-        <tr><td>AI Fluency: Framework &amp; Foundations</td><td>Jan 10</td><td><span class="pill planned">Planned</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="muted" style="font-size:.88rem">Also: BA, Computer Science, New York Institute of Technology, summa cum laude · FINRA Series 7, 24, 25 and 63.</p>
-</section>
-
 <footer>
   <span>Frank Delmas · Updated December 10, 2026</span>
-  <span>Python · Java · C# · JavaScript · SQL</span>
 </footer>
 
 </div>
 
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <img alt="">
+  <button type="button" data-close>Close</button>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lightbox'); if(!d||!d.showModal) return;
+  var im=d.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click',function(){ im.src=b.dataset.full; im.alt=b.dataset.alt||''; d.showModal(); });
+  });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.hasAttribute('data-close')) d.close(); });
+})();
+</script>
 </body>
 </html>
