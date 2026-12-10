@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; a ticker-style metrics strip under the header, then flagship → next build → supporting → shipped list → training */
+/* Layout: one reading column; a ticker-style metrics strip under the header, then product flow → flagship → writing feedback → word lists → training */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#566273; --line:#dde2e9;
   --accent:#2b56b5; --accent-soft:#e7eefb;
@@ -150,21 +150,6 @@ a.btn:hover{border-color:var(--accent);color:var(--accent)}
 .stages li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
 .stages b{font-family:var(--font-mono);font-size:.74rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
 
-/* supporting */
-.support{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:640px){.support{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card .metric{font-family:var(--font-mono);font-size:1.3rem;font-weight:500;color:var(--accent);font-variant-numeric:tabular-nums}
-.card p{font-size:.93rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tags span{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:6px}
-
-/* shipped list */
-.shipped{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.shipped li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem}
-.shipped .where{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);padding-top:2px}
-@media (max-width:520px){.shipped li{grid-template-columns:1fr;gap:2px}}
-
 /* training */
 .courses{width:100%;border-collapse:collapse;font-size:.92rem}
 .table-wrap{overflow-x:auto}
@@ -192,8 +177,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     <a href="#next">Flagship</a>
     <a href="#flagship">Writing feedback</a>
     <a href="#wordlists">Word lists</a>
-    <a href="#supporting">Supporting work</a>
-    <a href="#shipped">More shipped work</a>
     <a href="#training">Training</a>
   </nav>
 </header>
@@ -370,53 +353,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
       </div>
     </div>
   </article>
-</section>
-
-<section id="supporting">
-  <div class="section-head">
-    <div class="eyebrow">Supporting work</div>
-    <h2>Production systems, delivered</h2>
-  </div>
-  <div class="support">
-    <article class="card">
-      <span class="pill live">Shipped · Fidessa</span>
-      <div class="metric">500 → 3,500 orders/sec</div>
-      <h3>Portfolio trading throughput</h3>
-      <p>Benchmarking and performance work that raised throughput sevenfold for institutional clients, including RBC Capital Markets and Scottrade.</p>
-      <div class="tags"><span>performance</span><span>FIX</span><span>client delivery</span></div>
-    </article>
-    <article class="card">
-      <span class="pill live">Shipped · LCS</span>
-      <div class="metric">35+ worksheets</div>
-      <h3>Claude Code agent workflow</h3>
-      <p>Converted paper worksheets into interactive web activities using parallel subagents from a shared brief, separate review agents checking each page against its source, and automated Playwright tests for errors and phone layouts.</p>
-      <div class="tags"><span>Claude Code</span><span>subagents</span><span>Playwright</span></div>
-    </article>
-    <article class="card">
-      <span class="pill live">Live · ION</span>
-      <div class="metric">Multi-region test platform</div>
-      <h3>Trading test automation</h3>
-      <p>Designed the test automation and management system for a distributed, multi-asset trading platform, with a keyword framework, Jenkins pipelines running suites in parallel, and client-facing upgrade reports.</p>
-      <div class="tags"><span>Jenkins</span><span>Robot Framework</span><span>release gating</span></div>
-    </article>
-  </div>
-</section>
-
-<section id="shipped">
-  <div class="section-head">
-    <div class="eyebrow">More shipped work</div>
-    <h2>Range across 28 years</h2>
-  </div>
-  <ul class="shipped">
-    <li><span class="where">LCS · Claude</span><span>Client invoicing dashboard that reads the invoice tracker live and flags unpaid invoices for attention</span></li>
-    <li><span class="where">Fidessa</span><span>FIX exchange emulator for front, middle and back-office testing, saving thousands of dollars a month</span></li>
-    <li><span class="where">Fidessa</span><span>Multi-leg options integration with exchange FIX connections, load balancing and routing rules</span></li>
-    <li><span class="where">Fidessa</span><span>Cross-currency FX trading service and automated indications-of-interest service for buy-side traders</span></li>
-    <li><span class="where">Fidessa</span><span>Centralized position-keeping system for short-sale marking across equities and derivatives desks</span></li>
-    <li><span class="where">ION</span><span>Certification of FIX infrastructure: direct exchange interfaces, DMA, client onboarding and exchange emulation</span></li>
-    <li><span class="where">SunGard</span><span>Anvil trading extension for DMA, algorithmic and dark-pool strategies; Sales MVP 2007 with a 90% close ratio</span></li>
-    <li><span class="where">Axis Global</span><span>Technical support for wireless handheld floor-brokerage systems on the NYSE floor</span></li>
-  </ul>
 </section>
 
 <section id="training">
