@@ -53,9 +53,10 @@ section{display:flex;flex-direction:column;gap:20px}
 /* header */
 header{display:flex;flex-direction:column;gap:16px}
 .headline{font-size:1.15rem;font-weight:500;color:var(--muted);max-width:60ch}
-.contact{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--font-mono);font-size:.85rem}
-.contact span{user-select:all}
-.contact b{font-weight:500;color:var(--muted);margin-right:6px;user-select:none}
+.contact{display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+.contact .loc{color:var(--muted)}
+.contact-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.contact-links li+li::before{content:"·";color:var(--muted);padding:0 10px}
 nav{display:flex;flex-wrap:wrap;gap:8px}
 nav a{font-size:.85rem;text-decoration:none;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);background:var(--surface)}
 nav a:hover{border-color:var(--accent);color:var(--accent)}
@@ -161,9 +162,12 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
   <div class="eyebrow">Portfolio · Building with Claude for education</div>
   <h1>Frank Delmas</h1>
   <div class="contact">
-    <div><b>Based</b>Englishtown, NJ · NYC hybrid</div>
-    <div><b>Email</b><a href="mailto:frankdelmas1@gmail.com">frankdelmas1@gmail.com</a></div>
-    <div><a href="https://www.linkedin.com/in/frank-delmas-197b23128">LinkedIn Profile</a></div>
+    <p class="loc">Englishtown, NJ · NYC hybrid</p>
+    <ul class="contact-links">
+      <li><a href="mailto:frankdelmas1@gmail.com">frankdelmas1@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/frank-delmas-197b23128">LinkedIn Profile</a></li>
+      <li><a href="Frank-Delmas-Resume.pdf">Resume (PDF)</a></li>
+    </ul>
   </div>
   <div class="why">
     <div class="eyebrow">Why I work with education</div>
