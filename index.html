@@ -86,6 +86,17 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .lightbox::backdrop{background:rgba(10,14,20,.82)}
 .lightbox img{display:block;max-width:100%;max-height:88vh;height:auto;border-radius:8px}
 .lightbox button{position:absolute;top:8px;right:8px;font:600 .9rem var(--font-body);padding:6px 12px;border-radius:999px;border:0;background:#fff;color:#17202b;cursor:pointer}
+.included{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.inc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.inc-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--bg);color:var(--fg);margin-bottom:6px}
+.inc-step{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--live);font-weight:600}
+.inc h3{font-size:1.05rem}
+.inc p{font-size:.92rem;color:var(--muted)}
+.inc-note{display:flex;gap:12px;align-items:flex-start;background:var(--live-soft);border-radius:12px;padding:14px 18px;font-size:.95rem;max-width:none}
+.inc-note svg{flex:none;color:var(--live);margin-top:2px}
+.flag-h{font-size:1.15rem}
+@media (max-width:900px){.included{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.included{grid-template-columns:1fr}}
 /* status pills */
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;width:fit-content;max-width:100%}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -209,13 +220,21 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 
 <section id="flagship">
   <div class="section-head">
-    <div class="eyebrow">Creating Colorful Sentences</div>
-    <h2>Our pilot writing program</h2>
+    <div class="eyebrow">Creating Colorful Sentences · our pilot writing program</div>
+    <h2>Teach it, practice it, check it</h2>
+    <p class="muted">A K–3 writing program, now in pilot, that teaches children to build sentences one skill at a time. Every lesson comes with everything a teacher needs, from the first slide to the exit card.</p>
   </div>
+  <div class="included">
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg></span><span class="inc-step">Teach</span><h3>Lesson slides</h3><p>Ready-to-present Google Slides for every skill, with the colorful symbols, characters, stories and movement routines students remember.</p></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg></span><span class="inc-step">Practice</span><h3>Interactive worksheets</h3><p>Students trace, tap, color and hear the directions read aloud on a whiteboard, Chromebook or iPad, with Level 1 and Challenge versions for every skill. Claude reads their handwriting and gives one short next step.</p></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="inc-step">Practice</span><h3>Printable worksheets</h3><p>Print-ready PDFs that match each lesson, with primary handwriting lines, simple pictures, and Challenge versions for students who are ready for more.</p></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span><span class="inc-step">Check</span><h3>Exit cards</h3><p>A quick printable check at the end of each lesson, so teachers see at a glance who has the skill and who needs more practice.</p></div>
+  </div>
+  <p class="inc-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>All in one place.</b> Each grade's Lesson Library lists every lesson in pacing-guide order, with the slides, worksheets and exit card side by side, plus the NJSLS-ELA standards each lesson covers.</span></p>
   <article class="flagship">
     <div class="flag-top">
       <span class="pill live">Three features live</span>
-      <p>A K–3 writing program, now in pilot, that teaches children to build sentences one skill at a time: first a complete sentence, then subjects and predicates, then expanders that tell where, how, when and why, then punctuation. Friendly characters and picture symbols make each part of a sentence easy to see. Every lesson comes with a teaching deck, printable sheets and interactive worksheets on lcsnj.org, in a standard and a Challenge version, and follows a pacing guide aligned to NJSLS-ELA. Children write with a finger, pen or mouse; Claude reads their handwriting and gives one short, kid-friendly next step.</p>
+      <h3 class="flag-h">Claude in the worksheets</h3>
     </div>
 
     <div class="parts">
