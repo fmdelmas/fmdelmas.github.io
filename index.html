@@ -77,6 +77,15 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .flow .arrow{align-self:center;color:var(--muted);font-size:1rem;padding:0}
 @media (max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;transform:rotate(90deg)}}
 
+.shot{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;margin-top:6px;border-radius:8px}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.shot span{font-size:.75rem;color:var(--muted)}
+.shot:hover img{border-color:var(--accent)}
+.shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
+.lightbox::backdrop{background:rgba(10,14,20,.82)}
+.lightbox img{display:block;max-width:100%;max-height:88vh;height:auto;border-radius:8px}
+.lightbox button{position:absolute;top:8px;right:8px;font:600 .9rem var(--font-body);padding:6px 12px;border-radius:999px;border:0;background:#fff;color:#17202b;cursor:pointer}
 /* status pills */
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;width:fit-content;max-width:100%}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -184,7 +193,9 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
   <div class="eyebrow">Reading intervention for struggling readers</div>
   <p class="muted">This toolkit is for tutors, reading specialists, interventionists and trained teachers working with a student who has received a Phonics Diagnostic Reading Assessment from a Certified Reading Specialist that identifies specific reading deficiencies.</p>
   <div class="flow">
-    <a href="#wordlists"><span class="verb">Plan</span><strong>Word List Builder</strong><span class="d">Create and save word lists for the earliest skill in the scope and sequence, using the word types identified in the Phonics Assessment.</span></a>
+    <div class="flow-step"><span class="verb">Plan</span><strong>Word List Builder</strong><span class="d">Create and save word lists for the earliest skill in the scope and sequence, using the word types identified in the Phonics Assessment.</span>
+      <button type="button" class="shot" data-full="images/word-list-builder.webp" data-alt="Word List Builder showing 76 one-syllable closed CVC words, each underlined by syllable type, with filters for syllable types, division patterns and consonant-vowel patterns" aria-label="View a larger screenshot of the Word List Builder"><img src="images/word-list-builder.webp" alt="Screenshot of the Word List Builder" loading="lazy" width="1797" height="1386"><span>Click to enlarge</span></button>
+    </div>
     <span class="arrow" aria-hidden="true">→</span>
     <div class="flow-step"><span class="verb">Practice</span><strong>Lesson Builder</strong><span class="d">A Claude-powered app that generates sentences specific to the student's plan. It also generates practice cards.</span></div>
     <span class="arrow" aria-hidden="true">→</span>
@@ -351,5 +362,19 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 
 </div>
 
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <img alt="">
+  <button type="button" data-close>Close</button>
+</dialog>
+<script>
+(function(){
+  var d=document.getElementById('lightbox'); if(!d||!d.showModal) return;
+  var im=d.querySelector('img');
+  document.querySelectorAll('.shot').forEach(function(b){
+    b.addEventListener('click',function(){ im.src=b.dataset.full; im.alt=b.dataset.alt||''; d.showModal(); });
+  });
+  d.addEventListener('click',function(e){ if(e.target===d||e.target.hasAttribute('data-close')) d.close(); });
+})();
+</script>
 </body>
 </html>
