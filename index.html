@@ -77,8 +77,8 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .flow .arrow{align-self:center;color:var(--muted);font-size:1rem;padding:0}
 @media (max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;transform:rotate(90deg)}}
 
-.shot{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;margin-top:6px;border-radius:8px}
-.shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.shot{all:unset;cursor:zoom-in;display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:8px;border-radius:8px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top left;border:1px solid var(--line);border-radius:6px}
 .shot span{font-size:.75rem;color:var(--muted)}
 .shot:hover img{border-color:var(--accent)}
 .shot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
