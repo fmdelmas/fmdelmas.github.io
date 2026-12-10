@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; product flow → flagship → writing feedback → word lists */
+/* Layout: one reading column; product flow → writing feedback → word lists */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#566273; --line:#dde2e9;
   --accent:#2b56b5; --accent-soft:#e7eefb;
@@ -183,7 +183,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
   </div>
   <p class="onrequest">Video demos are on this page. Code walkthroughs and live demos are available on request: <a href="mailto:frankdelmas1@gmail.com?subject=Code%20walkthrough%20or%20live%20demo">email Frank</a>.</p>
   <nav aria-label="Sections">
-    <a href="#next">Flagship</a>
     <a href="#flagship">Writing feedback</a>
     <a href="#wordlists">Word lists</a>
   </nav>
@@ -205,40 +204,10 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
       <button type="button" class="shot" data-full="images/story-builder.webp" data-alt="Story Builder grading screen for the story Pigs in Mud: words the child misread, paused on or added are marked in the text, a panel for marking the word mud, and Level 1 to 4 scores for word, decodable-word and sight-word accuracy" aria-label="View a larger screenshot of the Story Builder grading screen"><img src="images/story-builder.webp" alt="Screenshot of the Story Builder grading screen" loading="lazy" width="1593" height="1845"><span>Click to enlarge</span></button>
     </div>
     <span class="arrow" aria-hidden="true">→</span>
-    <a href="#next"><span class="verb">Monitor</span><strong>Assessment Progress Monitoring</strong><span class="d">Re-assess students periodically throughout the year with newly generated decodable stories at the same level. Generate per-student reports that analyze progress. All data is kept private, is not shared externally, and is not personally identifiable.</span></a>
+    <div class="flow-step"><span class="verb">Monitor</span><strong>Assessment Progress Monitoring</strong><span class="d">Re-assess students periodically throughout the year with newly generated decodable stories at the same level. Generate per-student reports that analyze progress. All data is kept private, is not shared externally, and is not personally identifiable.</span></div>
   </div>
   <div class="eyebrow">For every student in a grade</div>
   <a class="wide" href="#flagship"><span class="verb">Write</span><strong>Sentence Composition</strong><span class="d">A K–3 writing program for the whole class, with interactive worksheets and Claude feedback, live on lcsnj.org</span></a>
-</section>
-
-<section id="next">
-  <div class="section-head">
-    <div class="eyebrow">Flagship project</div>
-    <h2>AI reading-fluency assessment</h2>
-  </div>
-  <div class="next">
-    <span class="pill building">First release live · evaluating through Jan 3, 2027</span>
-    <p>LCS already sells printable Decodable Assessments, diagnostic tools that pinpoint where a struggling reader needs help, which teachers score by hand. Frank is building the interactive version to make that scoring more accurate and far easier. Children read a short decodable story aloud. The system marks every miscue the way a trained reading specialist would (mispronounced, skipped and added words, slow words, self-corrections), scores it against a rubric, and points to the interventions each child needs. Today this scoring takes a teacher trained in every rule.</p>
-    <ol class="steps">
-      <li><strong>Hear</strong>Microsoft Azure Speech streams each word live, with its timing and a pronunciation score.</li>
-      <li><strong>Measure</strong>Code times each word and finds pauses. Timing is never left to a model's judgment.</li>
-      <li><strong>Score</strong>Code lines the reading up with the story, labels each miscue (misread, skipped, added, self-corrected, repeated or told) and applies the LCS rubric. Claude writes the story; it never scores.</li>
-      <li><strong>Review</strong>Unclear words are outlined. The teacher confirms or changes every mark before saving, and each change is recorded.</li>
-    </ol>
-    <p class="muted" style="font-size:.92rem">First release (Kindergarten, live on lcsnj.org): Claude writes a short decodable story from the teacher's word list, and code checks every word before it's used. The child reads the whole story aloud while it is marked live. Next: more grade levels. Students are identified only by initials or an ID, and children are recorded only with written parental consent.</p>
-    <div class="eval">
-      <div>
-        <div class="eyebrow">Agreement with expert hand scoring</div>
-        <div class="gauge">Pending <small>· bar set at 90%</small></div>
-      </div>
-      <div class="links">
-        <span class="btn">First release live on lcsnj.org</span>
-        <span class="btn" aria-disabled="true">Evaluation results · Dec 20</span>
-        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
-        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Reading%20assessment%20live%20demo">Live demo · on request</a>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section id="flagship">
