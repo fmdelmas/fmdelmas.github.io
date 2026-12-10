@@ -62,10 +62,11 @@ nav a{font-size:.85rem;text-decoration:none;padding:5px 12px;border:1px solid va
 nav a:hover{border-color:var(--accent);color:var(--accent)}
 
 /* product flow */
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch}
-.flow a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
-.flow a:hover,.wide:hover{border-color:var(--accent)}
-.flow .flow-step{display:flex;flex-direction:column;gap:6px;background:transparent;border:1px dashed var(--line);border-radius:12px;padding:16px;min-width:0}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px}
+.flow a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);border-radius:8px;padding:12px;min-width:0}
+.flow a:hover{background:var(--accent-soft)}
+.wide:hover{border-color:var(--accent)}
+.flow .flow-step{display:flex;flex-direction:column;gap:6px;padding:12px;min-width:0}
 .wide{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
 .flow-step strong,.wide strong{font-family:var(--font-display);font-size:1.05rem}
 .flow-step .verb,.wide .verb{font-family:var(--font-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
