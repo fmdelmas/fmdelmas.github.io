@@ -119,6 +119,8 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .btn{font-size:.85rem;padding:7px 14px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--fg);background:var(--surface)}
 .btn[aria-disabled="true"]{color:var(--muted);border-style:dashed;cursor:default}
+a.btn:hover{border-color:var(--accent);color:var(--accent)}
+.onrequest{font-size:.92rem;background:var(--accent-soft);border-radius:8px;padding:10px 14px;max-width:none}
 
 /* next build */
 .next{border:1px dashed var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
@@ -185,6 +187,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     <div><b>Email</b><a href="mailto:frankdelmas1@gmail.com">frankdelmas1@gmail.com</a></div>
     <div><b>LinkedIn</b><a href="https://www.linkedin.com/in/frank-delmas-197b23128">linkedin.com/in/frank-delmas-197b23128</a></div>
   </div>
+  <p class="onrequest">Video demos are on this page. Code walkthroughs and live demos are available on request: <a href="mailto:frankdelmas1@gmail.com?subject=Code%20walkthrough%20or%20live%20demo">email Frank</a>.</p>
   <nav aria-label="Sections">
     <a href="#next">Flagship</a>
     <a href="#flagship">Writing feedback</a>
@@ -234,7 +237,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
       <li><strong>Score</strong>Code lines the reading up with the story, labels each miscue (misread, skipped, added, self-corrected, repeated or told) and applies the LCS rubric. Claude writes the story; it never scores.</li>
       <li><strong>Review</strong>Unclear words are outlined. The teacher confirms or changes every mark before saving, and each change is recorded.</li>
     </ol>
-    <p class="muted" style="font-size:.92rem">First release (Kindergarten, live on lcsnj.org): Claude writes a six-sentence decodable story from the teacher's word list, and code checks every word, count and range before it's used. The child reads the whole story aloud while it is marked live. Next: levels K–3 set by the difficulty of non-phonetic words, and expression. Students are identified only by initials or an ID, and children are recorded only with written parental consent.</p>
+    <p class="muted" style="font-size:.92rem">First release (Kindergarten, live on lcsnj.org): Claude writes a short decodable story from the teacher's word list, and code checks every word before it's used. The child reads the whole story aloud while it is marked live. Next: more grade levels. Students are identified only by initials or an ID, and children are recorded only with written parental consent.</p>
     <div class="eval">
       <div>
         <div class="eyebrow">Agreement with expert hand scoring</div>
@@ -243,7 +246,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
       <div class="links">
         <span class="btn">First release live on lcsnj.org</span>
         <span class="btn" aria-disabled="true">Evaluation results · Dec 20</span>
-        <span class="btn" aria-disabled="true">Write-up and walkthrough · Jan 3</span>
+        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
+        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Reading%20assessment%20live%20demo">Live demo · on request</a>
       </div>
     </div>
   </div>
@@ -265,7 +269,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
         <span class="pill live">Live · K and Grade 1</span>
         <h3>Sentence checker</h3>
         <span class="when">Handwriting · about 2 s a check</span>
-        <p>A child writes a sentence about a picture. Claude checks the Sentence Frame, capital letter, stop sign, subject, predicate and fit to the picture, and the page shows the first thing to fix, in about 2 seconds.</p>
+        <p>A child writes a sentence about a picture. Claude checks it against the lesson's sentence skills and the picture, and the page shows the first thing to fix, in about 2 seconds.</p>
       </div>
       <div class="part">
         <span class="pill live">Live · Kindergarten</span>
@@ -318,9 +322,9 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
         <div class="gauge">97–100% <small>· on every check, 30 samples · bar 95%</small></div>
       </div>
       <div class="links">
-        <span class="btn" aria-disabled="true">Live demo · coming soon</span>
-        <span class="btn" aria-disabled="true">Code and write-up · coming soon</span>
-        <span class="btn" aria-disabled="true">2-minute walkthrough · coming soon</span>
+        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
+        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Sentence%20Composition%20live%20demo">Live demo · on request</a>
+        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Code%20walkthrough">Code walkthrough · on request</a>
       </div>
     </div>
   </article>
@@ -339,13 +343,16 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
         <li>Filters by syllable count, syllable type, letter pattern (CVC, CCVC and more), vowels, beginning and ending blends, digraphs, trigraphs and welded sounds</li>
         <li>Shows each word split into syllables, color-coded by syllable type</li>
         <li>Practice cards for one-on-one intervention, a list view, and a copy button that keeps the nonsense labels</li>
-        <li>Starter bank of 400+ real words and about 60 nonsense words, each tagged</li>
+        <li>A starter bank of real and nonsense words, each tagged</li>
       </ul>
       <ol class="stages">
-        <li><b>Now</b><span>Test the starter bank with teachers and fix any missing or mislabeled words</span></li>
-        <li><b>Next</b><span>Add LCS scope-and-sequence lists, tagged automatically and reviewed by a specialist</span></li>
-        <li><b>Later</b><span>A large dictionary-based bank, run through the same tagging rules and spot-checked before release</span></li>
+        <li><b>Now</b><span>Testing the starter bank with teachers</span></li>
+        <li><b>Next</b><span>Larger word banks, each reviewed by a specialist before release</span></li>
       </ol>
+      <div class="links">
+        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
+        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Word%20List%20Builder%20live%20demo">Live demo · on request</a>
+      </div>
     </div>
     <div class="wl-demo" aria-label="Example output">
       <div class="eyebrow">Example output · 2 syllables</div>
@@ -435,12 +442,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 </section>
 
 <footer>
-  <span>Frank Delmas · Updated December 9, 2026</span>
+  <span>Frank Delmas · Updated December 10, 2026</span>
   <span>Python · Java · C# · JavaScript · SQL</span>
 </footer>
 
 </div>
 
-</body></html>
 </body>
 </html>
