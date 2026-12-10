@@ -99,8 +99,11 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:520px){.included{grid-template-columns:1fr}}
 .inc-feats{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--muted)}
 .inc-feats li{border-top:1px solid var(--line);padding-top:8px}
-.inc-feats b{color:var(--fg)}
+.inc-feats b{color:var(--fg);display:block}
 .tag{display:block;width:fit-content;font-family:var(--font-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--live);background:var(--live-soft);border-radius:999px;padding:1px 8px;margin:2px 0 4px}
+.sec-title{font-family:var(--font-display);font-size:1.75rem;font-weight:700;line-height:1.2;color:var(--fg);letter-spacing:-.01em}
+.sec-sub{font-size:1.2rem;font-weight:600;color:var(--fg)}
+@media (max-width:520px){.sec-title{font-size:1.45rem}}
 /* status pills */
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;width:fit-content;max-width:100%}
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -189,11 +192,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     </ul>
   </div>
   <div class="why">
-    <div class="eyebrow">Why I work with education</div>
+    <h2 class="sec-title">Why I work with education</h2>
     <ul>
       <li>Most K–3 classrooms still teach reading and writing using non-Structured Literacy, non-standards-based, paper printed programs. The fidelity and effectiveness of those programs vary from program to program, teacher to teacher and school to school.</li>
       <li>I believe the future is digital, fully interactive products grounded in Structured Literacy research and aligned to state standards. They deliver consistent curriculum and adapt to each student's needs. That's what I build: tools that are backed by scientific evidence, keep their structure in line with up-to-date standards and uphold the overall effectiveness and fidelity of a lesson.</li>
-      <li>Reading and writing are the foundations for literacy. Better tools for teaching them help more children become confident readers and writers, and that benefit carries through their lives and into their communities. Building better educational products is one of the most direct ways I know to make technology good for people.</li>
+      <li>Reading and writing are the foundations for literacy. Better tools for teaching them help more students become confident readers and writers, and that benefit carries through their lives and into their communities. Building better educational products is one of the most direct ways I know to make technology good for people.</li>
     </ul>
   </div>
   <p class="onrequest">Video demos are on this page. Code walkthroughs and live demos are available on request: <a href="mailto:frankdelmas1@gmail.com?subject=Code%20walkthrough%20or%20live%20demo">email Frank</a>.</p>
@@ -204,8 +207,11 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 </header>
 
 <section id="reading" aria-label="Reading intervention">
-  <div class="eyebrow">Reading intervention for struggling readers</div>
-  <p class="muted">This toolkit is for tutors, reading specialists, interventionists and trained teachers working with a student who has received a Phonics Diagnostic Reading Assessment from a Certified Reading Specialist that identifies specific reading deficiencies.</p>
+  <div class="section-head">
+    <h2 class="sec-title">Reading intervention for struggling readers</h2>
+    <h3 class="sec-sub">Plan, Practice, Assess, Monitor</h3>
+    <p class="muted">This toolkit is a single application used by tutors, reading specialists and interventionists to help students strengthen reading skill deficiencies identified by certified reading specialists and Phonics Diagnostic Reading Assessments.</p>
+  </div>
   <div class="flow">
     <div class="flow-step"><span class="verb">Plan</span><strong>Word List Builder</strong><span class="d">Create and save word lists for the earliest skill in the scope and sequence, using the word types identified in the Phonics Assessment.</span>
       <button type="button" class="shot" data-full="images/word-list-builder.webp" data-alt="Word List Builder showing 76 one-syllable closed CVC words, each underlined by syllable type, with filters for syllable types, division patterns and consonant-vowel patterns" aria-label="View a larger screenshot of the Word List Builder"><img src="images/word-list-builder.webp" alt="Screenshot of the Word List Builder" loading="lazy" width="1797" height="1386"><span>Click to enlarge</span></button>
@@ -216,7 +222,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     </div>
     <span class="arrow" aria-hidden="true">→</span>
     <div class="flow-step"><span class="verb">Assess</span><strong>Story Builder</strong><span class="d">A Claude-enabled story builder specific to the student's plan and grading rubric. The student reads aloud, and every miscue is marked and scored automatically in real time. Teachers can also mark the assessment manually. Results are saved to track progress.</span>
-      <button type="button" class="shot" data-full="images/story-builder.webp" data-alt="Story Builder grading screen for the story Pigs in Mud: words the child misread, paused on or added are marked in the text, a panel for marking the word mud, and Level 1 to 4 scores for word, decodable-word and sight-word accuracy" aria-label="View a larger screenshot of the Story Builder grading screen"><img src="images/story-builder.webp" alt="Screenshot of the Story Builder grading screen" loading="lazy" width="1593" height="1845"><span>Click to enlarge</span></button>
+      <button type="button" class="shot" data-full="images/story-builder.webp" data-alt="Story Builder grading screen for the story Pigs in Mud: words the student misread, paused on or added are marked in the text, a panel for marking the word mud, and Level 1 to 4 scores for word, decodable-word and sight-word accuracy" aria-label="View a larger screenshot of the Story Builder grading screen"><img src="images/story-builder.webp" alt="Screenshot of the Story Builder grading screen" loading="lazy" width="1593" height="1845"><span>Click to enlarge</span></button>
     </div>
     <span class="arrow" aria-hidden="true">→</span>
     <div class="flow-step"><span class="verb">Monitor</span><strong>Assessment Progress Monitoring</strong><span class="d">Re-assess students periodically throughout the year with newly generated decodable stories at the same level. Generate per-student reports that analyze progress. All data is kept private, is not shared externally, and is not personally identifiable.</span></div>
@@ -225,65 +231,16 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 
 <section id="flagship">
   <div class="section-head">
-    <div class="eyebrow">Creating Colorful Sentences</div>
-    <h2>Teach it, practice it, check it</h2>
-    <p class="muted">A fully interactive K–3 writing program based upon the NJSLS-ELA and other state-specific learning standards. It teaches children to build sentences one skill at a time, and every lesson comes with everything a teacher needs, from the first slide to the exit card.</p>
+    <h2 class="sec-title">Creating Colorful Sentences</h2>
+    <h3 class="sec-sub">Teach it, practice it, check it</h3>
+    <p class="muted">A fully interactive K–3 writing program based upon the foundational skills shared by state standards across the country. It teaches students to build sentences one skill at a time. Every lesson comes with everything a teacher needs, from a pacing guide, lesson slides, practice worksheets, and knowledge checks.</p>
   </div>
   <div class="included">
-    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg></span><span class="inc-step">Teach</span><h3>Lesson slides</h3><p>Ready-to-present Google Slides for every skill, with the colorful symbols, characters, stories and movement routines students remember.</p></div>
-    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg></span><span class="inc-step">Practice</span><h3>Interactive worksheets</h3><p>Students trace, tap, color and hear the directions read aloud on a whiteboard, Chromebook or iPad, with Level 1 and Challenge versions for every skill.</p><ul class="inc-feats"><li><b>Sentence checker</b><span class="tag">Live · K and Grade 1</span> A child writes a sentence about a picture. Claude checks it against the lesson's sentence skills and the picture, and shows the first thing to fix, in about 2 seconds.</li><li><b>Expander judge</b><span class="tag">Live · Kindergarten</span> A child writes one word to finish a sentence. Claude decides whether it truly tells how, when or why, and whether it fits the picture, accepting sound-it-out spelling.</li></ul></div>
-    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="inc-step">Practice</span><h3>Printable worksheets</h3><p>Print-ready PDFs that match each lesson, with primary handwriting lines, simple pictures, and Challenge versions for students who are ready for more.</p><p><b>Exit cards:</b> a quick printable check at the end of each lesson, so teachers see at a glance who has the skill and who needs more practice.</p></div>
-    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span><span class="inc-step">Check</span><h3>Apply Your Knowledge</h3><p>Children write their own caption about a picture, and Claude checks it against every lesson learned so far.</p><ul class="inc-feats"><li><span class="tag">Live · Kindergarten</span> All 7 Kindergarten levels are live, each opening from its place on the pacing guide.</li></ul></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9h6M7 12h4"/></svg></span><span class="inc-step">Teach</span><h3>Lesson slides</h3><p>Ready-to-present Google Slides for every skill, with the colorful symbols, characters, stories and movement routines students remember.</p><ul class="inc-feats"><li><b>Pacing guide</b> An interactive pacing guide for each grade level that presents all resources by unit and skill, from top to bottom. It displays the colorful sentence characters and a description of each writing standard taught at each skill level. The standards taught are displayed per state.</li></ul></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5L9 20H4v-5z"/><path d="M12.5 6.5l5 5"/></svg></span><span class="inc-step">Practice</span><h3>Interactive worksheets</h3><p>Students trace, tap, color and hear the directions read aloud on a whiteboard, Chromebook or iPad, with Level 1 and Challenge versions for every skill.</p><ul class="inc-feats"><li><b>Sentence checker</b>A student writes a sentence about a picture. Claude checks it against the lesson's sentence skills and the picture, and shows the first thing to fix, in about 2 seconds.</li><li><b>Expander judge</b>A student writes one word to finish a sentence. Claude decides whether it truly tells how, when or why, and whether it fits the picture, accepting sound-it-out spelling.</li></ul></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span><span class="inc-step">Practice</span><h3>Printable worksheets</h3><p>Print-ready PDFs that match each lesson, with primary handwriting lines, simple pictures, and Challenge versions for students who are ready for more.</p><ul class="inc-feats"><li><b>Exit cards</b> A quick printable check at the end of each lesson, so teachers see at a glance who has the skill and who needs more practice.</li></ul></div>
+    <div class="inc"><span class="inc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg></span><span class="inc-step">Check</span><h3>Apply Your Knowledge</h3><p>Students write their own sentences as a caption about a picture. Claude checks them against the level for that point in the pacing guide, and checks whether every sentence is about the picture. It lists every problem, grouped by sentence, each in its own color. A “Show hints” button reveals a short, kid-friendly hint for each problem and highlights where that problem is in the sentence.</p></div>
   </div>
-  <p class="inc-note"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span><b>All in one place.</b> Each grade's Lesson Library lists every lesson in pacing-guide order, with the slides, worksheets and exit card side by side, plus the NJSLS-ELA standards each lesson covers.</span></p>
-  <article class="flagship">
-    <div class="flag-top">
-      <h3 class="flag-h">How the Claude checks work</h3>
-    </div>
-
-    <figure class="diagram" style="margin:0">
-      <svg viewBox="0 0 720 200" role="img" aria-label="How a check works: the worksheet draws the child's writing as a picture, a small server holds the API key and daily limits and stores nothing, Claude reports facts as structured JSON, and plain code turns them into one next step for the child.">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-        <rect class="box" x="10" y="20" width="150" height="70" rx="8"/>
-        <text x="85" y="48" text-anchor="middle">Worksheet</text>
-        <text x="85" y="66" text-anchor="middle" class="small">writing drawn as a picture</text>
-        <rect class="box" x="195" y="20" width="150" height="70" rx="8"/>
-        <text x="270" y="48" text-anchor="middle">Small server</text>
-        <text x="270" y="66" text-anchor="middle" class="small">key, sign-in, limits</text>
-        <rect class="box-claude" x="380" y="20" width="150" height="70" rx="8"/>
-        <text x="455" y="48" text-anchor="middle">Claude</text>
-        <text x="455" y="66" text-anchor="middle" class="small">reads; reports JSON facts</text>
-        <rect class="box" x="565" y="20" width="145" height="70" rx="8"/>
-        <text x="637" y="48" text-anchor="middle">Plain code</text>
-        <text x="637" y="66" text-anchor="middle" class="small">picks one next step</text>
-        <path class="arrow" d="M160 55 H191" marker-end="url(#ah)"/>
-        <path class="arrow" d="M345 55 H376" marker-end="url(#ah)"/>
-        <path class="arrow" d="M530 55 H561" marker-end="url(#ah)"/>
-        <path class="arrow" d="M637 90 V150 H89 V94" marker-end="url(#ah)"/>
-        <text x="363" y="172" text-anchor="middle" class="small">praise or one kid-friendly next step, read aloud · nothing is stored</text>
-      </svg>
-    </figure>
-    <p class="cap">Claude reports what it sees; code decides what the child is told. If the writing can't be read, the child gets one rewrite before the page falls back to self-check boxes and the teacher.</p>
-
-    <dl class="facts" style="margin:0">
-      <div class="fact"><dt>Model</dt><dd>Claude Sonnet 5.5 at low effort: met the accuracy bar at about 2 seconds a check, where a smaller model didn't</dd></div>
-      <div class="fact"><dt>Privacy</dt><dd>No names or personal details sent, only the writing and the sheet; the server stores nothing</dd></div>
-      <div class="fact"><dt>Guardrails</dt><dd>Feedback stays on the lesson's skill, never grades the child, and never repeats unkind writing</dd></div>
-      <div class="fact"><dt>Testing</dt><dd>Teacher-labeled samples scored in GitHub Actions on every change; a release must clear 95% agreement</dd></div>
-    </dl>
-
-    <div class="eval">
-      <div>
-        <div class="eyebrow">Sentence checker vs. teacher labels</div>
-        <div class="gauge">97–100% <small>· on every check, 30 samples · bar 95%</small></div>
-      </div>
-      <div class="links">
-        <span class="btn" aria-disabled="true">Video demo · coming soon</span>
-        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Sentence%20Composition%20live%20demo">Live demo · on request</a>
-        <a class="btn" href="mailto:frankdelmas1@gmail.com?subject=Code%20walkthrough">Code walkthrough · on request</a>
-      </div>
-    </div>
-  </article>
 </section>
 
 <footer>
