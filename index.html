@@ -62,7 +62,7 @@ nav a{font-size:.85rem;text-decoration:none;padding:5px 12px;border:1px solid va
 nav a:hover{border-color:var(--accent);color:var(--accent)}
 
 /* product flow */
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:4px;align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px}
 .flow a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--fg);border-radius:8px;padding:12px;min-width:0}
 .flow a:hover{background:var(--accent-soft)}
 .wide:hover{border-color:var(--accent)}
@@ -75,7 +75,7 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .flow strong{font-family:var(--font-display);font-size:1.05rem}
 .flow span.d{font-size:.86rem;color:var(--muted);line-height:1.45}
 .flow .arrow{align-self:center;color:var(--muted);font-size:1.3rem}
-@media (max-width:700px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;transform:rotate(90deg)}}
+@media (max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{justify-self:center;transform:rotate(90deg)}}
 
 /* status pills */
 .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;width:fit-content;max-width:100%}
@@ -189,6 +189,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     <div class="flow-step"><span class="verb">Practice</span><strong>Lesson Builder</strong><span class="d">A Claude-powered app that generates sentences specific to the student's plan. It also generates practice cards.</span></div>
     <span class="arrow" aria-hidden="true">→</span>
     <a href="#next"><span class="verb">Assess</span><strong>Story Builder</strong><span class="d">A Claude-enabled story builder specific to the student's plan and grading rubric. The student reads aloud, and every miscue is marked and scored automatically in real time. Teachers can also mark the assessment manually. Results are saved to track progress.</span></a>
+    <span class="arrow" aria-hidden="true">→</span>
+    <a href="#next"><span class="verb">Monitor progress</span><strong>Assessment Progress Monitoring</strong><span class="d">Re-assess students periodically throughout the year with newly generated decodable stories at the same level. Generate per-student reports that analyze progress. All data is kept private, is not shared externally, and is not personally identifiable.</span></a>
   </div>
   <div class="eyebrow">For every student in a grade</div>
   <a class="wide" href="#flagship"><span class="verb">Write</span><strong>Sentence Composition</strong><span class="d">A K–3 writing program for the whole class, with interactive worksheets and Claude feedback, live on lcsnj.org</span></a>
