@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; product flow → flagship → writing feedback → word lists → training */
+/* Layout: one reading column; product flow → flagship → writing feedback → word lists */
 :root{
   --bg:#f6f7f9; --surface:#ffffff; --fg:#17202b; --muted:#566273; --line:#dde2e9;
   --accent:#2b56b5; --accent-soft:#e7eefb;
@@ -145,12 +145,6 @@ a.btn:hover{border-color:var(--accent);color:var(--accent)}
 .stages li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
 .stages b{font-family:var(--font-mono);font-size:.74rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
 
-/* training */
-.courses{width:100%;border-collapse:collapse;font-size:.92rem}
-.table-wrap{overflow-x:auto}
-.courses th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
-.courses td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-.courses td:nth-child(2){font-family:var(--font-mono);font-size:.8rem;white-space:nowrap;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 @media (prefers-reduced-motion:no-preference){nav a,.btn{transition:border-color .15s,color .15s}}
 </style>
@@ -180,7 +174,6 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     <a href="#next">Flagship</a>
     <a href="#flagship">Writing feedback</a>
     <a href="#wordlists">Word lists</a>
-    <a href="#training">Training</a>
   </nav>
 </header>
 
@@ -351,31 +344,8 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
   </article>
 </section>
 
-<section id="training">
-  <div class="section-head">
-    <div class="eyebrow">Training</div>
-    <h2>Claude Academy certificates</h2>
-    <p class="muted">Free courses from Anthropic, timed alongside the flagship build.</p>
-  </div>
-  <div class="table-wrap">
-    <table class="courses">
-      <thead><tr><th>Course</th><th>Target</th><th>Status</th></tr></thead>
-      <tbody>
-        <tr><td>Claude Code in Action</td><td>Nov 23</td><td><span class="pill live">Completed</span></td></tr>
-        <tr><td>Building with the Claude API</td><td>Dec 2026</td><td><span class="pill live">Completed</span></td></tr>
-        <tr><td>Introduction to Model Context Protocol</td><td>Dec 13</td><td><span class="pill planned">Planned</span></td></tr>
-        <tr><td>Model Context Protocol: Advanced Topics</td><td>Dec 20</td><td><span class="pill planned">Planned</span></td></tr>
-        <tr><td>Introduction to Agent Skills · Introduction to Subagents</td><td>Jan 3</td><td><span class="pill planned">Planned</span></td></tr>
-        <tr><td>AI Fluency: Framework &amp; Foundations</td><td>Jan 10</td><td><span class="pill planned">Planned</span></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="muted" style="font-size:.88rem">Also: BA, Computer Science, New York Institute of Technology, summa cum laude.</p>
-</section>
-
 <footer>
   <span>Frank Delmas · Updated December 10, 2026</span>
-  <span>Python · Java · C# · JavaScript · SQL</span>
 </footer>
 
 </div>
