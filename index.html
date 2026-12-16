@@ -85,6 +85,7 @@ nav a:hover{border-color:var(--accent);color:var(--accent)}
 .lightbox{border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh}
 .lightbox::backdrop{background:rgba(10,14,20,.82)}
 .lightbox img{display:block;max-width:100%;max-height:88vh;height:auto;border-radius:8px}
+.lightbox video{display:block;width:min(88vh,92vw);max-width:100%;height:auto;aspect-ratio:1/1;border-radius:8px;background:#000}
 .lightbox button{position:absolute;top:8px;right:8px;font:600 .9rem var(--font-body);padding:6px 12px;border-radius:999px;border:0;background:#fff;color:#17202b;cursor:pointer}
 .included{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .inc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -215,7 +216,7 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     <h2 class="sec-title">Reading intervention for struggling readers</h2>
     <h3 class="sec-sub">Plan, Practice, Assess, Monitor</h3>
     <p class="muted">This toolkit is a single application used by tutors, reading specialists and interventionists to help students strengthen reading skill deficiencies identified by certified reading specialists and Phonics Diagnostic Reading Assessments.</p>
-    <div class="links"><a class="btn primary" href="videos/skill-builder-ad.mp4" target="_blank" rel="noopener" type="video/mp4">▶ Watch the Skill Builder advertisement</a><span class="btn" aria-disabled="true" title="Video coming soon">▶ Watch the reading intervention demo · coming soon</span></div>
+    <div class="links"><a class="btn primary" href="videos/skill-builder-ad.mp4" target="_blank" rel="noopener" type="video/mp4" data-video="vidbox">▶ Watch the Skill Builder advertisement</a><span class="btn" aria-disabled="true" title="Video coming soon">▶ Watch the reading intervention demo · coming soon</span></div>
   </div>
   <div class="flow">
     <div class="flow-step"><span class="verb">Plan</span><strong>Skill Builder</strong><span class="d">Build skill word lists for the sounds identified by phonemic diagnostic assessments. Pick one of eight ready-made skills or create and save your own.</span>
@@ -256,6 +257,10 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
 
 </div>
 
+<dialog class="lightbox" id="vidbox" aria-label="Skill Builder advertisement">
+  <video controls playsinline preload="none" src="videos/skill-builder-ad.mp4" aria-label="Skill Builder advertisement, 30 seconds"></video>
+  <button type="button" data-close>Close</button>
+</dialog>
 <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
   <img alt="">
   <button type="button" data-close>Close</button>
@@ -268,6 +273,19 @@ footer{border-top:1px solid var(--line);padding-top:20px;font-size:.85rem;color:
     b.addEventListener('click',function(){ im.src=b.dataset.full; im.alt=b.dataset.alt||''; d.showModal(); });
   });
   d.addEventListener('click',function(e){ if(e.target===d||e.target.hasAttribute('data-close')) d.close(); });
+})();
+// The ad plays in a player on the page; without dialog support the link still opens the video file.
+(function(){
+  var v=document.getElementById('vidbox'); if(!v||!v.showModal) return;
+  var vid=v.querySelector('video');
+  document.querySelectorAll('[data-video]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); v.showModal();
+      try{ var p=vid.play(); if(p&&p.catch) p.catch(function(){}); }catch(err){}
+    });
+  });
+  v.addEventListener('click',function(e){ if(e.target===v||e.target.hasAttribute('data-close')) v.close(); });
+  v.addEventListener('close',function(){ vid.pause(); });
 })();
 </script>
 </body>
